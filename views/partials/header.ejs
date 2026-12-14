@@ -1,0 +1,21 @@
+<!-- header que aparecera en toda la pagina -->
+
+<header class="header">
+    
+  
+    <!-- Nombre de la tienda -->
+    <a class="header__logo" href="/">CamisetasShop</a>
+  
+    <!-- Menú principal: aria-current indica la página en la que estamos -->
+    <nav class="header__nav" aria-label="Menú principal">
+      <ul>
+        <li><a href="/" <% if (locals.pagina === 'inicio') { %>aria-current="page"<% } %>>Inicio</a></li>
+        <li><a href="/estilo/casual">Casual</a></li>
+        <li><a href="/estilo/deportiva">Deportiva</a></li>
+        <li><a href="/estilo/vintage">Vintage</a></li>
+        <li><a href="/estilo/urbana">Urbana</a></li>
+        <li><a href="/sobre-nosotros">Sobre nosotros</a></li>
+        <li><a href="/login">Login</a></li>
+      </ul>
+    </nav>
+  </header>
