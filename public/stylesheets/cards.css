@@ -30,28 +30,28 @@
     width: 100%;
     height: auto;
   }
-  
- /* Etiqueta "Oferta": debajo de la foto y encima del nombre */
-.card__oferta {
-    display: inline-block;
-    margin-bottom: var(--espacio-s);
-    padding: 0.25rem var(--espacio-s);
-    background-color: var(--color-oferta);
-    color: var(--color-superficie);
-    border-radius: var(--radio);
-    font-size: 0.875rem;
-    font-weight: bold;
-  }
-  
-  .card__datos {
-    padding: var(--espacio-m);
-  }
-  
-  .card__nombre {
-    margin: 0 0 var(--espacio-s);
-    font-size: 1.1rem;
-  }
-  
+        
+        /* Etiqueta "Oferta": debajo de la foto y encima del nombre */
+        .card__oferta {
+            display: inline-block;
+            margin-bottom: var(--espacio-s);
+            padding: 0.25rem var(--espacio-s);
+            background-color: var(--color-oferta);
+            color: var(--color-superficie);
+            border-radius: var(--radio);
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+        
+        .card__datos {
+            padding: var(--espacio-m);
+        }
+        
+        .card__nombre {
+            margin: 0 0 var(--espacio-s);
+            font-size: 1.1rem;
+        }
+        
   .card__precio {
     margin: 0;
     font-size: 1.25rem;

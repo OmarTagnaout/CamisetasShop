@@ -3,21 +3,21 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: var(--espacio-l);
-  
-    /* En escritorio, fotos a la izquierda y datos a la derecha */
-    @media (min-width: 768px) {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  
-  /* Recuadro con la foto principal y las miniaturas */
-  .detalle__fotos {
-    align-self: start;
-    padding: var(--espacio-m);
-    background-color: var(--color-superficie);
-    border: 1px solid var(--color-borde);
-    border-radius: var(--radio);
-  }
+        
+            /* En escritorio, fotos a la izquierda y datos a la derecha */
+            @media (min-width: 768px) {
+            grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        /* Recuadro con la foto principal y las miniaturas */
+        .detalle__fotos {
+            align-self: start;
+            padding: var(--espacio-m);
+            background-color: var(--color-superficie);
+            border: 1px solid var(--color-borde);
+            border-radius: var(--radio);
+        }
   
   .detalle__principal {
     display: block;
@@ -53,16 +53,28 @@
   /* Miniatura que se está viendo en grande */
   .miniatura--activa {
     border-color: var(--color-principal);
-  }
-  
-  .detalle__datos {
-    & h1 {
-      margin: 0 0 var(--espacio-s);
-    }
-  }
-  
-  .detalle__precio {
-    margin: 0 0 var(--espacio-m);
-    font-size: 1.5rem;
-    font-weight: bold;
-  }
+        }
+        
+        .detalle__datos {
+            & h1 {
+            margin: 0 0 var(--espacio-s);
+            }
+        }
+        
+        .detalle__precio {
+            margin: 0 0 var(--espacio-m);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+
+
+        /* Enlace al listado del estilo */
+        .detalle__enlace {
+            color: var(--color-principal);
+            font-weight: bold;
+        
+            &:hover {
+            color: var(--color-texto);
+            }
+        }
