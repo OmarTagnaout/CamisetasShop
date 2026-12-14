@@ -11,10 +11,9 @@ miniaturas.forEach((miniatura) => {
     miniaturas.forEach((otra) => otra.classList.remove('miniatura--activa'));
     miniatura.classList.add('miniatura--activa');
   });
+});
 
-
-
-  // Pedimos confirmación antes de eliminar la camiseta
+// Pedimos confirmación antes de eliminar la camiseta
 const formEliminar = document.querySelector('.eliminar');
 
 // Usamos ?. porque el formulario solo existe si es administrador
@@ -22,5 +21,4 @@ formEliminar?.addEventListener('submit', (evento) => {
   if (!confirm('¿Seguro que quieres eliminar esta camiseta?')) {
     evento.preventDefault();
   }
-});
 });
