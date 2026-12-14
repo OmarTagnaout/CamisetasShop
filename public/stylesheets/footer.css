@@ -1,0 +1,11 @@
+/* Pie de página */
+.footer {
+    padding: var(--espacio-m);
+    background-color: var(--color-texto);
+    color: var(--color-superficie);
+    text-align: center;
+  
+    & p {
+      margin: 0;
+    }
+  }

@@ -1,0 +1,34 @@
+/* El ancho de cada caja incluye su padding y su borde */
+* {
+    box-sizing: border-box;
+  }
+  
+  /* Grid de 3 filas: header, main y footer. El main ocupa el espacio que sobra */
+  body {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--fuente);
+    line-height: 1.5;
+  }
+  
+  /* Contenido principal centrado y con un ancho máximo */
+  .contenido {
+    width: 100%;
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    padding: var(--espacio-l) var(--espacio-m);
+  
+    & h1 {
+      margin: 0 0 var(--espacio-l);
+    }
+  }
+  
+  /* Foco visible al navegar con el teclado */
+  :focus-visible {
+    outline: 3px solid var(--color-principal);
+    outline-offset: 3px;
+  }

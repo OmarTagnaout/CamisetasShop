@@ -1,0 +1,62 @@
+/* Rejilla de tarjetas: 1 columna en móvil, 2 en tablet y 4 en escritorio */
+.cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-m);
+  
+    @media (min-width: 600px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    @media (min-width: 1024px) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  
+  /* Tarjeta: position relative para colocar la etiqueta encima de la foto */
+  .card {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+  
+    &:hover {
+      border-color: var(--color-principal);
+    }
+  }
+  
+  /* La foto ocupa todo el ancho de la tarjeta sin deformarse */
+  .card__imagen {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  
+  /* Etiqueta "Oferta" en la esquina superior izquierda */
+  .card__oferta {
+    position: absolute;
+    top: var(--espacio-s);
+    left: var(--espacio-s);
+    padding: 0.25rem var(--espacio-s);
+    background-color: var(--color-oferta);
+    color: var(--color-superficie);
+    border-radius: var(--radio);
+    font-size: 0.875rem;
+    font-weight: bold;
+  }
+  
+  .card__datos {
+    padding: var(--espacio-m);
+  }
+  
+  .card__nombre {
+    margin: 0 0 var(--espacio-s);
+    font-size: 1.1rem;
+  }
+  
+  .card__precio {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: bold;
+  }

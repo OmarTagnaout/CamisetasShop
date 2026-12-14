@@ -1,0 +1,20 @@
+/* Variables de toda la web: si cambiamos un valor aquí, cambia en todas partes */
+:root {
+    /* Colores */
+    --color-fondo: #f5f5f5;
+    --color-superficie: #ffffff;
+    --color-texto: #1f2933;
+    --color-principal: #1d4ed8;
+    --color-oferta: #b3261e;
+    --color-borde: #d5d9de;
+  
+    /* Espacios */
+    --espacio-s: 0.5rem;
+    --espacio-m: 1rem;
+    --espacio-l: 2rem;
+  
+    /* Otros */
+    --fuente: Arial, Helvetica, sans-serif;
+    --radio: 8px;
+    --ancho-maximo: 1200px;
+  }

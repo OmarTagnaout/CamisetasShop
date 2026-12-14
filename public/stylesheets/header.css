@@ -1,0 +1,70 @@
+/* Cabecera: en móvil, una sola columna */
+.header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-m);
+    align-items: center;
+    padding: var(--espacio-m);
+    background-color: var(--color-superficie);
+    border-bottom: 1px solid var(--color-borde);
+  
+    /* En escritorio, dos columnas: nombre a la izquierda y menú a la derecha */
+    @media (min-width: 768px) {
+      grid-template-columns: auto 1fr;
+      padding: var(--espacio-m) var(--espacio-l);
+    }
+  }
+  
+  /* Enlace "Saltar al contenido": fuera de la pantalla hasta que recibe el foco */
+  .header__saltar {
+    position: absolute;
+    top: -100px;
+    left: var(--espacio-m);
+    padding: var(--espacio-s) var(--espacio-m);
+    background-color: var(--color-principal);
+    color: var(--color-superficie);
+  
+    &:focus {
+      top: var(--espacio-s);
+    }
+  }
+  
+  /* Nombre de la tienda */
+  .header__logo {
+    color: var(--color-texto);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  
+  /* Menú de navegación */
+  .header__nav {
+    & ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--espacio-s) var(--espacio-m);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+  
+      @media (min-width: 768px) {
+        justify-content: flex-end;
+      }
+    }
+  
+    & a {
+      color: var(--color-texto);
+      text-decoration: none;
+  
+      &:hover {
+        color: var(--color-principal);
+        text-decoration: underline;
+      }
+  
+      /* Página en la que estamos */
+      &[aria-current="page"] {
+        color: var(--color-principal);
+        font-weight: bold;
+      }
+    }
+  }
