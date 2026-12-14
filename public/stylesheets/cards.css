@@ -12,10 +12,8 @@
       grid-template-columns: repeat(4, 1fr);
     }
   }
-  
-  /* Tarjeta: position relative para colocar la etiqueta encima de la foto */
-  .card {
-    position: relative;
+  /* Tarjeta: overflow hidden para que la foto respete las esquinas redondeadas */
+.card {
     overflow: hidden;
     background-color: var(--color-superficie);
     border: 1px solid var(--color-borde);
@@ -33,11 +31,10 @@
     height: auto;
   }
   
-  /* Etiqueta "Oferta" en la esquina superior izquierda */
-  .card__oferta {
-    position: absolute;
-    top: var(--espacio-s);
-    left: var(--espacio-s);
+ /* Etiqueta "Oferta": debajo de la foto y encima del nombre */
+.card__oferta {
+    display: inline-block;
+    margin-bottom: var(--espacio-s);
     padding: 0.25rem var(--espacio-s);
     background-color: var(--color-oferta);
     color: var(--color-superficie);

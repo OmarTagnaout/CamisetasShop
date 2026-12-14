@@ -1,18 +1,15 @@
 <!-- Tarjeta de una camiseta -->
 <article class="card">
-    <img
-      class="card__imagen" src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %> de color <%= camiseta.color %>" width="600"height="600">
+    <img class="card__imagen"src="<%= camiseta.imagenes[0] %>"alt="<%= camiseta.nombre %> de color <%= camiseta.color %>"  width="600" height="600">
   
 
-
-    <!-- La etiqueta solo aparece si la camiseta está en oferta -->
-    <% if (camiseta.oferta) { %>
-      <span class="card__oferta">Oferta</span>
-    <% } %>
-  
-
-    
     <div class="card__datos">
+      <!-- La etiqueta solo aparece si la camiseta está en oferta -->
+      <% if (camiseta.oferta) { %>
+        <span class="card__oferta">Oferta</span>
+      <% } %>
+  
+      
       <h2 class="card__nombre"><%= camiseta.nombre %></h2>
       <!-- Precio con dos decimales y coma -->
       <p class="card__precio"><%= camiseta.precio.toFixed(2).replace('.', ',') %> €</p>
