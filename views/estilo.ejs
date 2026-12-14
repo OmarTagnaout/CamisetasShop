@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilo <%= estilo %> | CamisetasShop</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <%- include('partials/header', { pagina: estilo }) %>
+
+    <main id="contenido" class="contenido">
+      <h1>Estilo <%= estilo %></h1>
+
+     <!-- Filtro: al enviarlo, volvemos a esta misma página con ?color= en la URL -->
+<form class="filtro" action="/estilo/<%= estilo %>" method="get">
+    <label for="color">Color</label>
+    <select id="color" name="color">
+      <option value="">Todos</option>
+      <!-- Recorremos los colores y dejamos seleccionado el que está elegido -->
+      <% colores.forEach(function(opcion) { %>
+        <option value="<%= opcion %>" <% if (locals.color === opcion) { %>selected<% } %>><%= opcion %></option>
+      <% }) %>
+    </select>
+    <button type="submit">Filtrar</button>
+  </form>
+
+      <!-- Si no hay camisetas de ese color, mostramos un aviso -->
+      <% if (camisetas.length === 0) { %>
+        <p>No hay camisetas de ese color en este estilo.</p>
+      <% } %>
+
+      <!-- Recorremos las camisetas y pintamos una tarjeta por cada una -->
+      <div class="cards">
+        <% camisetas.forEach(function(camiseta) { %>
+          <%- include('partials/card', { camiseta: camiseta }) %>
+        <% }) %>
+      </div>
+    </main>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

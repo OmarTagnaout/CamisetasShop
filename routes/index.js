@@ -1,9 +1,7 @@
 var express = require('express');
 var router = express.Router();
-
+var createError = require('http-errors');
 var productos = require('../data/jsonStoreSyncCamisetas');
-
-
 
 // Página de inicio: mostramos solo las 4 primeras camisetas que están en oferta
 router.get('/', function(req, res) {
@@ -12,6 +10,30 @@ router.get('/', function(req, res) {
   }).slice(0, 4);
 
   res.render('index', { camisetas });
+});
+
+// Camisetas de un estilo, con filtro opcional por color (?color=negro)
+router.get('/estilo/:estilo', function(req, res, next) {
+  const estilo = req.params.estilo;
+  const color = req.query.color;
+
+  // Si el estilo no existe, respondemos con un 404
+  if (!productos.getDistinct('estilo').has(estilo)) {
+    return next(createError(404, 'Ese estilo de camiseta no existe'));
+  }
+
+  // Todos los colores, para pintar la lista del filtro
+  const colores = productos.getColores();
+  let camisetas = productos.getByEstilo(estilo);
+
+  // Si han elegido un color, nos quedamos solo con las de ese color
+  if (color) {
+    camisetas = camisetas.filter(function(camiseta) {
+      return camiseta.color === color;
+    });
+  }
+
+  res.render('estilo', { estilo, color, colores, camisetas });
 });
 
 module.exports = router;

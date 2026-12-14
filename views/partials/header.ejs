@@ -1,7 +1,7 @@
-<!-- header que aparecera en toda la pagina -->
-
+<!-- Cabecera que aparece en todas las páginas -->
 <header class="header">
-    
+    <!-- Enlace para saltar el menú con el teclado: solo se ve al recibir el foco -->
+    <a class="header__saltar" href="#contenido">Saltar al contenido</a>
   
     <!-- Nombre de la tienda -->
     <a class="header__logo" href="/">CamisetasShop</a>
@@ -10,10 +10,10 @@
     <nav class="header__nav" aria-label="Menú principal">
       <ul>
         <li><a href="/" <% if (locals.pagina === 'inicio') { %>aria-current="page"<% } %>>Inicio</a></li>
-        <li><a href="/estilo/casual">Casual</a></li>
-        <li><a href="/estilo/deportiva">Deportiva</a></li>
-        <li><a href="/estilo/vintage">Vintage</a></li>
-        <li><a href="/estilo/urbana">Urbana</a></li>
+        <li><a href="/estilo/casual" <% if (locals.pagina === 'casual') { %>aria-current="page"<% } %>>Casual</a></li>
+        <li><a href="/estilo/deportiva" <% if (locals.pagina === 'deportiva') { %>aria-current="page"<% } %>>Deportiva</a></li>
+        <li><a href="/estilo/vintage" <% if (locals.pagina === 'vintage') { %>aria-current="page"<% } %>>Vintage</a></li>
+        <li><a href="/estilo/urbana" <% if (locals.pagina === 'urbana') { %>aria-current="page"<% } %>>Urbana</a></li>
         <li><a href="/sobre-nosotros">Sobre nosotros</a></li>
         <li><a href="/login">Login</a></li>
       </ul>
