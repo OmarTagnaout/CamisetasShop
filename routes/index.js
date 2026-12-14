@@ -56,4 +56,29 @@ router.get('/sobre-nosotros', function(req, res) {
   res.render('nosotros');
 });
 
+
+
+// Formulario de login
+router.get('/login', function(req, res) {
+  res.render('login');
+});
+
+// Comprobamos el usuario y la contraseña
+router.post('/login', function(req, res) {
+  const usuario = req.body.usuario;
+  const password = req.body.password;
+
+  // Si no coinciden, volvemos a mostrar el formulario con el error
+  if (usuario !== 'admin' || password !== '1234') {
+    return res.status(401).render('login', { error: 'Credenciales incorrectas' });
+  }
+
+  // Si coinciden, lo guardamos en la sesión
+  req.session.user = usuario;
+  req.session.logged = true;
+  res.redirect('/');
+});
+
+
+
 module.exports = router;

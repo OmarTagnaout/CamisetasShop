@@ -1,0 +1,32 @@
+/* Login: en escritorio, formulario a la izquierda y la derecha vacía */
+.login {
+    display: grid;
+  
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  
+    & form {
+      display: grid;
+        gap: var(--espacio-s);
+        }
+    
+        & input,
+        & button {
+        padding: var(--espacio-s);
+        font: inherit;
+        }
+    
+        & button {
+        background-color: var(--color-principal);
+        color: var(--color-superficie);
+        border: none;
+        cursor: pointer;
+        }
+    
+        & .error {
+        margin: 0;
+        color: var(--color-oferta);
+        font-weight: bold;
+        }
+  }
