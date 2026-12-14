@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre nosotros | CamisetasShop</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <%- include('partials/header', { pagina: 'nosotros' }) %>
+
+                <main id="contenido" class="contenido">
+                <div class="nosotros">
+                    <!-- Izquierda: información de la tienda -->
+                    <section>
+                    <h1>Sobre nosotros</h1>
+                    <p>CamisetasShop es una tienda online de camisetas para todos los gustos.</p>
+                    <p>Tenemos cuatro estilos: casual, deportiva, vintage y urbana, en varios colores y tallas.</p>
+                    </section>
+
+                    <!-- Derecha: foto -->
+                    <img src="https://picsum.photos/seed/tienda/600/400" alt="Imagen decorativa de CamisetasShop" width="600" height="400">
+
+                    <!-- Debajo de todo: datos del alumno -->
+                    <p class="alumno">Omar Tagnaout Serrano · 2º · Desarrollo de Aplicaciones Web · 2026</p>
+                </div>
+                </main>
+
+                <%- include('partials/footer') %>
+  </body>
+</html>

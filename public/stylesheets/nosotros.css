@@ -1,0 +1,20 @@
+/* Sobre nosotros: en móvil, una columna */
+.nosotros {
+        display: grid;
+        gap: var(--espacio-l);
+    
+        & img {
+        width: 100%;
+        height: auto;
+        }
+    
+    /* En escritorio, texto a la izquierda y foto a la derecha */
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+  
+      /* Los datos ocupan las dos columnas */
+      & .alumno {
+        grid-column: 1 / 3;
+      }
+    }
+  }

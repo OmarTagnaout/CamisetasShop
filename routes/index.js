@@ -49,4 +49,11 @@ router.get('/camiseta/:id', function(req, res, next) {
   res.render('detalle', { camiseta });
 });
 
+
+
+// Página Sobre nosotros
+router.get('/sobre-nosotros', function(req, res) {
+  res.render('nosotros');
+});
+
 module.exports = router;
