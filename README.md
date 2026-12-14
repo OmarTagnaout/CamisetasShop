@@ -17,6 +17,8 @@ npm start
 
 La web se abre en http://localhost:3000. Las fotos se cargan de picsum.photos, así que hace falta conexión a internet.
 
+Enlace desplegado en Render: https://camisetasshop-cqjv.onrender.com
+
 ## Acceso de administrador
 
 | Usuario | Contraseña |
