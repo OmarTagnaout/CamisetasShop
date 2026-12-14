@@ -80,5 +80,10 @@ router.post('/login', function(req, res) {
 });
 
 
-
+// Cerrar sesión: borramos la sesión y volvemos a inicio
+router.post('/logout', function(req, res) {
+  req.session.destroy(function() {
+    res.redirect('/');
+  });
+});
 module.exports = router;

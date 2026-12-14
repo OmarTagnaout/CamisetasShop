@@ -68,3 +68,19 @@
       }
     }
   }
+
+
+        /* Botón de cerrar sesión con el mismo aspecto que los enlaces */
+& button {
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--color-texto);
+    font: inherit;
+    cursor: pointer;
+  
+    &:hover {
+      color: var(--color-principal);
+      text-decoration: underline;
+    }
+  }

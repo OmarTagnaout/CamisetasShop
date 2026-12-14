@@ -15,7 +15,15 @@
         <li><a href="/estilo/vintage" <% if (locals.pagina === 'vintage') { %>aria-current="page"<% } %>>Vintage</a></li>
         <li><a href="/estilo/urbana" <% if (locals.pagina === 'urbana') { %>aria-current="page"<% } %>>Urbana</a></li>
         <li><a href="/sobre-nosotros" <% if (locals.pagina === 'nosotros') { %>aria-current="page"<% } %>>Sobre nosotros</a></li>
-        <li><a href="/login" <% if (locals.pagina === 'login') { %>aria-current="page"<% } %>>Login</a></li>
-      </ul>
+<!-- Si el administrador ha entrado, mostramos Cerrar sesión en vez de Login -->
+<% if (locals.session && locals.session.logged) { %>
+    <li>
+      <form action="/logout" method="post">
+        <button type="submit">Cerrar sesión</button>
+      </form>
+    </li>
+  <% } else { %>
+    <li><a href="/login" <% if (locals.pagina === 'login') { %>aria-current="page"<% } %>>Login</a></li>
+  <% } %>      </ul>
     </nav>
   </header>
