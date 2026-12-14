@@ -36,4 +36,17 @@ router.get('/estilo/:estilo', function(req, res, next) {
   res.render('estilo', { estilo, color, colores, camisetas });
 });
 
+
+
+// Detalle de una camiseta: si no existe, respondemos con un 404
+router.get('/camiseta/:id', function(req, res, next) {
+  const camiseta = productos.getById(Number(req.params.id));
+
+  if (!camiseta) {
+    return next(createError(404, 'Esa camiseta no existe'));
+  }
+
+  res.render('detalle', { camiseta });
+});
+
 module.exports = router;

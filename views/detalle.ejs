@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= camiseta.nombre %> | CamisetasShop</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="/javascripts/app.js" defer></script>
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <main id="contenido" class="contenido">
+      <article class="detalle">
+        <!-- Columna izquierda: foto principal y miniaturas -->
+        <div class="detalle__fotos">
+          <img
+            class="detalle__principal"
+            src="<%= camiseta.imagenes[0] %>"
+            alt="<%= camiseta.nombre %> de color <%= camiseta.color %>"
+            width="600"
+            height="600"
+          >
+
+          <!-- Recorremos las imágenes: cada miniatura es un botón y la primera empieza marcada -->
+          <div class="detalle__miniaturas">
+            <% camiseta.imagenes.forEach(function(imagen, i) { %>
+              <button type="button" class="miniatura <% if (i === 0) { %>miniatura--activa<% } %>">
+                <img src="<%= imagen %>" alt="Ver foto <%= i + 1 %>" width="600" height="600">
+              </button>
+            <% }) %>
+          </div>
+        </div>
+
+        <!-- Columna derecha: datos de la camiseta -->
+        <div class="detalle__datos">
+          <% if (camiseta.oferta) { %>
+            <span class="card__oferta">Oferta</span>
+          <% } %>
+
+          <h1><%= camiseta.nombre %></h1>
+          <p class="detalle__precio"><%= camiseta.precio.toFixed(2).replace('.', ',') %> €</p>
+          <p><strong>Talla:</strong> <%= camiseta.talla %></p>
+          <p><strong>Color:</strong> <%= camiseta.color %></p>
+
+          <!-- La descripción ya trae etiquetas HTML, por eso no la escapamos -->
+          <h2>Descripción</h2>
+          <%- camiseta.descripcion %>
+        </div>
+      </article>
+    </main>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

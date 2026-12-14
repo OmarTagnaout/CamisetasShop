@@ -1,0 +1,68 @@
+/* Ficha de la camiseta: en móvil, una sola columna */
+.detalle {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espacio-l);
+  
+    /* En escritorio, fotos a la izquierda y datos a la derecha */
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  /* Recuadro con la foto principal y las miniaturas */
+  .detalle__fotos {
+    align-self: start;
+    padding: var(--espacio-m);
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+  }
+  
+  .detalle__principal {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  
+  /* Las 3 miniaturas en fila, debajo de la foto principal */
+  .detalle__miniaturas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--espacio-s);
+    margin-top: var(--espacio-s);
+  }
+  
+  .miniatura {
+    padding: 0;
+    background: none;
+    border: 3px solid var(--color-borde);
+    cursor: pointer;
+  
+    &:hover {
+      border-color: var(--color-texto);
+    }
+  
+    & img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+  
+  /* Miniatura que se está viendo en grande */
+  .miniatura--activa {
+    border-color: var(--color-principal);
+  }
+  
+  .detalle__datos {
+    & h1 {
+      margin: 0 0 var(--espacio-s);
+    }
+  }
+  
+  .detalle__precio {
+    margin: 0 0 var(--espacio-m);
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
