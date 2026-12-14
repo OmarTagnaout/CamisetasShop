@@ -78,3 +78,23 @@
             color: var(--color-texto);
             }
         }
+
+
+        /* Botón de eliminar camiseta */
+.eliminar {
+    margin-top: var(--espacio-l);
+  
+    & button {
+      padding: var(--espacio-s) var(--espacio-m);
+      background-color: var(--color-oferta);
+      color: var(--color-superficie);
+      border: none;
+      border-radius: var(--radio);
+      font: inherit;
+      cursor: pointer;
+  
+      &:hover {
+        background-color: var(--color-texto);
+      }
+    }
+  }

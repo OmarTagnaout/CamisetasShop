@@ -3,6 +3,8 @@ var router = express.Router();
 var createError = require('http-errors');
 var productos = require('../data/jsonStoreSyncCamisetas');
 
+var auth = require('../middleware/auth');
+
 // Página de inicio: mostramos solo las 4 primeras camisetas que están en oferta
 router.get('/', function(req, res) {
   const camisetas = productos.getAll().filter(function(camiseta) {
@@ -86,4 +88,19 @@ router.post('/logout', function(req, res) {
     res.redirect('/');
   });
 });
+
+
+
+// Eliminar una camiseta: solo el administrador
+router.post('/camiseta/eliminar', auth, function(req, res, next) {
+  const eliminada = productos.remove(Number(req.body.id));
+
+  // Si no existía, respondemos con un 404
+  if (!eliminada) {
+    return next(createError(404, 'Esa camiseta no existe'));
+  }
+
+  res.redirect('/');
+});
+
 module.exports = router;

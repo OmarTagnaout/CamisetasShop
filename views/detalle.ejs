@@ -54,7 +54,18 @@
 
 <!-- Enlace al listado del estilo de esta camiseta -->
 <a class="detalle__enlace" href="/estilo/<%= camiseta.estilo %>">Estilo: <%= camiseta.estilo %></a>
-        </div>
+        
+
+
+<!-- Solo el administrador ve el botón de eliminar -->
+<% if (locals.session && locals.session.logged) { %>
+    <form class="eliminar" action="/camiseta/eliminar" method="post">
+      <input type="hidden" name="id" value="<%= camiseta.id %>">
+      <button type="submit">Eliminar camiseta</button>
+    </form>
+  <% } %>
+
+</div>
       </article>
     </main>
 
